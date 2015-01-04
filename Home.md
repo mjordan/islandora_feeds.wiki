@@ -25,7 +25,7 @@ When you have saved your Feeds Importer settings, you are ready to import your C
 
 # Adding objects with OBJ and MODS datastreams
 
-Prepare and import CSV data as in the previous recipe. In addition, enable the Islandora Feeds Derivs module. You will need to write an XSL stylesheet like this one that copies the values in your Islandora objects into the corresponding elements in MODS:
+Prepare and import CSV data as in the previous recipe. In addition, enable the Islandora Feeds Derivs module. You will need to write an XSL stylesheet like this one that copies the values in your Islandora objects into the corresponding elements in MODS (see comments within the XSL below) and upload it to the Islandora Feeds Derivs' /xml directory:
 
 ```xml
 <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="1.0">
@@ -95,6 +95,67 @@ Prepare and import CSV data as in the previous recipe. In addition, enable the I
   </mods>
   </xsl:template>
 </xsl:stylesheet>
+```
+After you have uploaded your stylesheet, configure Islandora Feeds Derivs so that it is selected in the Stylesheet list:
+
+![Islandora Feeds Derivs configuration](https://dl.dropboxusercontent.com/u/1015702/linked_to/islandora_feeds/islandora_feeds_derivs_config_1.png)
+
+Now, when you import your objects, they will have MODS datastreams that look like this:
+
+```xml
+<?xml version="1.0"?>
+<mods xmlns="http://www.loc.gov/mods/v3" xmlns:mods="http://www.loc.gov/mods/v3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <titleInfo>
+    <title>Picture of a cat</title>
+    <subTitle/>
+  </titleInfo>
+  <name type="personal">
+    <namePart/>
+    <role>
+      <roleTerm authority="marcrelator" type="text"/>
+    </role>
+  </name>
+  <typeOfResource/>
+  <genre/>
+  <originInfo>
+    <dateIssued>2013-04-20 </dateIssued>
+    <publisher/>
+    <place>
+      <placeTerm authority="marccountry" type="code"/>
+    </place>
+    <place>
+      <placeTerm type="text"/>
+    </place>
+  </originInfo>
+  <language>
+    <languageTerm authority="iso639-2b" type="code"/>
+  </language>
+  <abstract>An organge cat. </abstract>
+  <identifier type="local"/>
+  <physicalDescription>
+    <form/>
+    <extent/>
+  </physicalDescription>
+  <note/>
+  <subject>
+    <topic/>
+    <geographic/>
+    <temporal/>
+    <hierarchicalGeographic>
+      <continent/>
+      <country/>
+      <province/>
+      <region/>
+      <county/>
+      <city/>
+      <citySection/>
+    </hierarchicalGeographic>
+    <cartographics>
+      <coordinates/>
+    </cartographics>
+  </subject>
+  <accessCondition type="use and reproduction">Use of this public-domain resource is unrestricted.</accessCondition>
+</mods>
 ```
 
 # Adding objects with only a MODS datastream
