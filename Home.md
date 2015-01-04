@@ -166,7 +166,11 @@ Follow the same steps described in the previous recipe, but this time, check the
 
 ## Creating OBJ datastreams with complex content
 
-Under development.
+Islandora Feeds only generates OBJ datastreams containing flat XML. If you want your OBJ datastreams to contain anything more complex that that - for example, XML conforming to a specific schema - you will need to create the XML you want as a derivative and then configure Islandora Feeds Derivs to replace the OBJ's XML content with the content from the derivative. Within Islandora Feeds Derivs' configuration settings, check the "Replace the OBJ datastream with the derivative" option and also check the "Delete the derivative datastream" (unless you want to keep both datastreams):
+
+![Creating OBJ datastreams with complex content](https://dl.dropboxusercontent.com/u/1015702/linked_to/islandora_feeds/islandora_feeds_cookbook_complex_obj.png)
+
+Of course, you will need to write an XSL stylesheet to generate your derivative datastream's content from the flat OBJ XML and select that stylesheet in the configuration settings. If you select the "Replace the OBJ datastream with the derivative" option, you can only select one XSL stylesheet.
 
 ## Importing thumbnails
 
