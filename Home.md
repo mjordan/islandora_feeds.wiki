@@ -1,6 +1,6 @@
-Islandora Feeds (and Islandora Feeds Derivs) Cookbook
+This cookbook contains recipes for using the Islandora Feeds (and Islandora Feeds Derivs) modules. If you have a recipe, please open an issue and we can add it here.
 
-# Adding objects with only an OBJ datastream
+## Adding objects with only an OBJ datastream
 
 Start off with a CSV file, like this one for example:
 
@@ -23,7 +23,7 @@ When you have saved your Feeds Importer settings, you are ready to import your C
 
 ![Sample Object](https://dl.dropboxusercontent.com/u/1015702/linked_to/islandora_feeds/islandora_feeds_cookbook_sample_object_1.png)
 
-# Adding objects with OBJ and MODS datastreams
+## Adding objects with OBJ and MODS datastreams
 
 Prepare and import CSV data as in the previous recipe. In addition, enable the Islandora Feeds Derivs module. You will need to write an XSL stylesheet like this one that copies the values in your Islandora objects into the corresponding elements in MODS (see comments within the XSL below) and upload it to the Islandora Feeds Derivs' /xml directory:
 
@@ -158,7 +158,7 @@ Now, when you import your objects, they will have MODS datastreams that look lik
 </mods>
 ```
 
-# Adding objects with only a MODS datastream
+## Adding objects with only a MODS datastream
 
 Follow the same steps described in the previous recipe, but this time, check the "Delete the OBJ datastream" option:
 
