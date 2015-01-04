@@ -168,6 +168,10 @@ Follow the same steps described in the previous recipe, but this time, check the
 
 Under development.
 
+## Importing thumbnails
+
+If your Drupal nodes have an image field with the machine name 'field_tn', the image in this field (or the first image in the field if it repeatable) will be added to the corresponding Islandora object as a TN datastream. You can add the image to your nodes manually (via the node add/edit form) or in the feed import; if the latter, you will need to upload the images to your Drupal server to a location the feed fetcher can access it (usually the public files directory).
+
 ## Performing quality control/content edits on source nodes before creating Islandora objects from them
 
 Islandora Feeds provides the option to import your CSV data into Drupal nodes without creating the corresponding Islandora objects. Within your Feeds Importer's Processor settings, you will see:
