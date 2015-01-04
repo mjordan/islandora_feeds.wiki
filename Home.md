@@ -187,6 +187,10 @@ Islandora Feeds provides the option to import your CSV data into Drupal nodes wi
 
 If you uncheck the "Ingest objects" option and check the "Keep nodes" option, you can edit the nodes created from your CSV data before creating Islandora objects from them. For example, you could add additional fields, add thumbnails, or allow someone else do perform quality control checks on the nodes (they are ordinary Drupal nodes so any workflow you can configure in Drupal can be implemented on them).
 
+In order to create your Islandora objects, you will need to install [Views Bulk Operations](https://drupal.org/project/views_bulk_operations) and create a view that uses the custom action "Create Islandora objects from nodes" provided by the Islandora Feeds module:
+
+![Create Islandora objects from nodes action](https://dl.dropboxusercontent.com/u/1015702/linked_to/islandora_feeds/islandora_feeds_cookbook_action.png)
+
 ## Populating datastream fields with repeated values
 
 You can import data that contains repeated values, thanks to the [Feeds Tamper](https://www.drupal.org/project/feeds_tamper) contrib module. To do so, prepare your CSV as follows, separating repeated values with a character such as a semicolon:
