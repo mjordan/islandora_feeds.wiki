@@ -25,6 +25,76 @@ When you have saved your Feeds Importer settings, you are ready to import your C
 
 # Adding objects with OBJ and MODS datastreams
 
+Prepare and import CSV data as in the previous recipe. In addition, enable the Islandora Feeds Derivs module. You will need to write an XSL stylesheet like this one that copies the values in your Islandora objects into the corresponding elements in MODS:
 
+```xml
+<xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="1.0">
+
+  <!-- Sample XSL stylesheet for creating MODS derivatives from OBJ datastreams created
+       by the Islandora Feeds module. -->
+
+  <xsl:param name="DSID">MODS</xsl:param>
+  <xsl:param name="DSLABEL">MODS record</xsl:param>
+
+  <xsl:template match="/">
+    <mods xmlns="http://www.loc.gov/mods/v3" xmlns:mods="http://www.loc.gov/mods/v3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xlink="http://www.w3.org/1999/xlink">
+      <titleInfo>
+        <!-- Add the Islandora object's title element to the MODS title element. -->
+        <title><xsl:value-of select="fielddata/title"/></title>
+        <subTitle/>
+      </titleInfo>
+      <name type="personal">
+        <namePart/>
+        <role>
+          <roleTerm authority="marcrelator" type="text"/>
+        </role>
+      </name>
+      <typeOfResource></typeOfResource>
+      <genre></genre>
+      <originInfo>
+        <!-- Add the Islandora object's date_published element to the MODS dateIssued element. -->
+        <dateIssued><xsl:value-of select="fielddata/date_published"/></dateIssued>
+        <publisher/>
+        <place>
+          <placeTerm authority="marccountry" type="code"/>
+        </place>
+        <place>
+          <placeTerm type="text"/>
+        </place>
+      </originInfo>
+      <language>
+        <languageTerm authority="iso639-2b" type="code"/>
+      </language>
+      <!-- Add the Islandora object's description element to the MODS abstract element. -->
+      <abstract><xsl:value-of select="fielddata/description"/></abstract>
+      <identifier type="local"></identifier>
+      <physicalDescription>
+        <form></form>
+        <extent/>
+      </physicalDescription>
+      <note/>
+      <subject>
+        <topic/>
+        <geographic/>
+        <temporal/>
+        <hierarchicalGeographic>
+          <continent/>
+          <country/>
+          <province/>
+          <region/>
+          <county/>
+          <city/>
+          <citySection/>
+        </hierarchicalGeographic>
+        <cartographics>
+          <coordinates/>
+        </cartographics>
+      </subject>
+      <!-- All of our images are public domain so we can use boilerplate. -->
+      <accessCondition type="use and reproduction">Use of this public-domain resource is unrestricted.</accessCondition>
+  </mods>
+  </xsl:template>
+</xsl:stylesheet>
+```
 
 # Adding objects with only a MODS datastream
