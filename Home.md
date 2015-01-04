@@ -172,7 +172,32 @@ Under development.
 
 ## Populating datastream fields with repeated values
 
-Under development.
+You can import data that contains repeated values, thanks to the [Feeds Tamper](https://www.drupal.org/project/feeds_tamper) contrib module. To do so, prepare your CSV as follows, separating repeated values with a character such as a semicolon:
+
+```
+Title, Field 1, Field 2, Field 3
+"...", "...", "...","Field 3's first value; field 3's second value; and so on"
+"...", "...", "...", "Second item's field 3 value"
+"...","...", "...", "Field 3's first value; field 3's second value; field3's third value"
+```
+The resulting OBJ XML for the item created from data in the first row of this file will look like this:
+
+```xml
+<fielddata>
+  <title label="Title">A sample Islandora object</title>
+  <field_1 label="First field">The first field's value</field_1>
+  <field_2 label="Second field">The second field's value</field_2>
+  <field_3 label="Third field">Field 3's first value</field_3>
+  <field_3 label="Third field">field 3's second value</field_3>
+  <field_3 label="Third field">and so on</field_3>
+</fielddata>
+```
+
+To get this to work, you must do the following:
+
+* Install Feeds Tamper.
+* Configure the field in your Drupal content type that will accept repeated values so that it accepts an unlimited number of values.
+* In your Feeds Importer, click on the Tamper tab and in the list of field mappings, and click on "+Add plugin" for the field that will accept repeated values (same one you configured in the previous step).  
 
 ## Importing objects with non-unique titles
 
