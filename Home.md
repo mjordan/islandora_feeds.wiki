@@ -163,3 +163,15 @@ Now, when you import your objects, they will have MODS datastreams that look lik
 Follow the same steps described in the previous recipe, but this time, check the "Delete the OBJ datastream" option:
 
 ![Delete the OBJ datastream option](https://dl.dropboxusercontent.com/u/1015702/linked_to/islandora_feeds/islandora_feeds_cookbook_derivs_config_2.png)
+
+## Creating OBJ datastreams with complex content
+
+Under development.
+
+## Populating datastream fields with repeated values
+
+Under development.
+
+## Importing objects with non-unique titles
+
+Under development.
