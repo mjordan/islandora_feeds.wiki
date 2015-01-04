@@ -98,7 +98,7 @@ Prepare and import CSV data as in the previous recipe. In addition, enable the I
 ```
 After you have uploaded your stylesheet, configure Islandora Feeds Derivs so that it is selected in the Stylesheet list:
 
-![Islandora Feeds Derivs configuration](https://dl.dropboxusercontent.com/u/1015702/linked_to/islandora_feeds/islandora_feeds_derivs_config_1.png)
+![Islandora Feeds Derivs configuration](https://dl.dropboxusercontent.com/u/1015702/linked_to/islandora_feeds/islandora_feeds_cookbook_derivs_config_1.png)
 
 Now, when you import your objects, they will have MODS datastreams that look like this:
 
@@ -159,3 +159,7 @@ Now, when you import your objects, they will have MODS datastreams that look lik
 ```
 
 # Adding objects with only a MODS datastream
+
+Follow the same steps described in the previous recipe, but this time, check the "Delete the OBJ datastream" option:
+
+![Delete the OBJ datastream option](https://dl.dropboxusercontent.com/u/1015702/linked_to/islandora_feeds/islandora_feeds_cookbook_derivs_config_2.png)
