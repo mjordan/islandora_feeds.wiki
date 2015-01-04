@@ -168,6 +168,8 @@ Follow the same steps described in the previous recipe, but this time, check the
 
 Under development.
 
+## Performing quality control/content edits on source nodes before creating Islandora objects from them
+
 ## Populating datastream fields with repeated values
 
 Under development.
