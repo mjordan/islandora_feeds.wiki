@@ -243,4 +243,4 @@ In your Feeds Processor mappings, map this field to "Node ID (nid)" and flag it 
 
 ![Unique field mapping](https://dl.dropboxusercontent.com/u/1015702/linked_to/islandora_feeds/islandora_feeds_cookbook_unique_field.png)
 
-Feeds will assign the number in this field to the node ID for the temporary node created by the import. It will not get mapped to your Islandora object.
+Feeds will assign the number in this field to the node ID for the temporary node created by the import. It will not get mapped to your Islandora object. Make sure the numbers are all higher than the highest node ID that exists in your Drupal instance.
