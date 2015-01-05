@@ -239,7 +239,7 @@ key, Title, Field 1, Field 2
 "9012", "A title","Third object's field 1 value", "Third object's field 2 value"
 ```
 
-In your Feeds Processor mappings, map this field to "Node ID (nid)":
+In your Feeds Processor mappings, map this field to "Node ID (nid)" and flag it to be unique:
 
 ![Unique field mapping](https://dl.dropboxusercontent.com/u/1015702/linked_to/islandora_feeds/islandora_feeds_cookbook_unique_field.png)
 
