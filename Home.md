@@ -197,6 +197,8 @@ In order to create your Islandora objects, you will need to install [Views Bulk 
 
 ![Create Islandora objects from nodes action](https://dl.dropboxusercontent.com/u/1015702/linked_to/islandora_feeds/islandora_feeds_cookbook_action.png)
 
+To create your objects when you are ready, list them in a View and apply the action.
+
 ## Populating datastream fields with repeated values
 
 You can import data that contains repeated values, thanks to the [Feeds Tamper](https://www.drupal.org/project/feeds_tamper) contrib module. To do so, prepare your CSV as follows, separating repeated values with a character such as a semicolon:
