@@ -228,4 +228,19 @@ To get this to work, you must do the following:
 
 ## Importing objects with non-unique titles
 
-Under development.
+The mappings from CSV to node properties used by Feeds requires that one field contain unique values. By default, Feeds provides the option to use the field mapped to node title to be unique. This is impractical for most data that Islandora objects will be created from.
+
+To work around this requirement, add a field to your CSV data that will contain unique numbers (and numbers only), like the "key" field in this example:
+
+```
+key, Title, Field 1, Field 2
+"1234", "A title","First object's field 1 value", "First object's field 2 value"
+"5678", "A title","Second object's field 1 value", "Second object's field 2 value"
+"9012", "A title","Third object's field 1 value", "Third object's field 2 value"
+```
+
+In your Feeds Processor mappings, map this field to "Node ID (nid)":
+
+![Unique field mapping](https://dl.dropboxusercontent.com/u/1015702/linked_to/islandora_feeds/islandora_feeds_cookbook_unique_field.png)
+
+Feeds will assign the number in this field to the node ID for the temporary node created by the import. It will not get mapped to your Islandora object.
