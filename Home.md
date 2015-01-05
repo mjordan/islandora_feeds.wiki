@@ -210,11 +210,11 @@ The resulting OBJ XML for the item created from data in the first row of this fi
 ```xml
 <fielddata>
   <title label="Title">A sample Islandora object</title>
-  <field_1 label="First field">The first field's value</field_1>
-  <field_2 label="Second field">The second field's value</field_2>
-  <field_3 label="Third field">Field 3's first value</field_3>
-  <field_3 label="Third field">field 3's second value</field_3>
-  <field_3 label="Third field">and so on</field_3>
+  <myfield_1 label="First field">The first field's value</field_1>
+  <myfield_2 label="Second field">The second field's value</field_2>
+  <myfield_3 label="Third field">Field 3's first value</field_3>
+  <myfield_3 label="Third field">field 3's second value</field_3>
+  <myfield_3 label="Third field">and so on</field_3>
 </fielddata>
 ```
 
@@ -230,12 +230,12 @@ To get this to work, you must do the following:
 
 The mappings from CSV to node properties used by Feeds requires that one field contain unique values. By default, Feeds provides the option to use the field mapped to node title to be unique. This is impractical for most data that Islandora objects will be created from.
 
-To work around this requirement, add a field to your CSV data that will contain unique numbers (and numbers only), like the "key" field in this example:
+To work around this requirement, add a field to your CSV data that will contain unique numbers (and numbers only), like the "key" field in the following example. It is important to make sure the numbers are all higher than the highest node ID that exists in your Drupal instance.
 
 ```
 key, Title, Field 1, Field 2
-"1234", "A title","First object's field 1 value", "First object's field 2 value"
-"5678", "A title","Second object's field 1 value", "Second object's field 2 value"
+"9234", "A title","First object's field 1 value", "First object's field 2 value"
+"9678", "A title","Second object's field 1 value", "Second object's field 2 value"
 "9012", "A title","Third object's field 1 value", "Third object's field 2 value"
 ```
 
@@ -243,4 +243,4 @@ In your Feeds Processor mappings, map this field to "Node ID (nid)" and flag it 
 
 ![Unique field mapping](https://dl.dropboxusercontent.com/u/1015702/linked_to/islandora_feeds/islandora_feeds_cookbook_unique_field.png)
 
-Feeds will assign the number in this field to the node ID for the temporary node created by the import. It will not get mapped to your Islandora object. Make sure the numbers are all higher than the highest node ID that exists in your Drupal instance.
+Feeds will assign the number in this field to the node ID for the temporary node created by the import. It will not get mapped to your Islandora object.
