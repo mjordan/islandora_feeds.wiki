@@ -300,7 +300,7 @@ Then, within the parser's Settings, configure your XPath queries as illustrated 
 
 ![XPath queries](https://dl.dropboxusercontent.com/u/1015702/linked_to/islandora_feeds/islandora_feeds_cookbook_xpath_queries.png)
 
-If you are importing data contained in a single XML file, you can upload it from within Feeds' user interface at the time of import or place it on the server under your Drupal's public files directory. If you are importing data contained in multiple XML files, you must place the in their own subdirectory under Drupal's public files directory. If the file(s) are on your Drupal server, you need to address them using the "public://" URI convention (e.g., "public://xmlimport/" would be equivalent to "sites/default/files/xmlimport"), as illustrated here:
+If you are importing data contained in a single XML file, you can upload it from within Feeds' user interface at the time of import or place it on the server under your Drupal's public files directory. If you are importing data contained in multiple XML files, you must place the in their own subdirectory under Drupal's public files directory. If the file(s) are on your Drupal server, you need to address them using the "public://" URI convention (e.g., "public://xmlimport" would be equivalent to "sites/default/files/xmlimport"), as illustrated here:
 
 ![Specifying an import source directory](https://dl.dropboxusercontent.com/u/1015702/linked_to/islandora_feeds/islandora_feeds_cookbook_xml_input_directory.png)
 
