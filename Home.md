@@ -281,8 +281,18 @@ or a set of XML files where each one contains one input item, like these:
   </entry>
 </data>
 ```
+```xml
+<?xml version="1.0"?>
+<data>
+  <entry>
+    <title>Second entry's title</title>
+    <secondfield>Second entry's title</secondfield>
+    <thirdfield>Second entry's title</thirdfield>
+  </entry>
+</data>
+```
 
-it is possible to corresponding Drupal nodes and Islandora objects. Install [Feeds XPath Parser](https://www.drupal.org/project/feeds_xpathparser), and configure your Feeds Importer to use the "XPath XML parser". Within the Processor Mappings, use an XPath Expression for each of the target fields:
+it is possible to create corresponding Drupal nodes and Islandora objects. Install [Feeds XPath Parser](https://www.drupal.org/project/feeds_xpathparser), and configure your Feeds Importer to use the "XPath XML parser". Within the Processor Mappings, use an XPath Expression for each of the target fields:
 
 ![XPath mappings](https://dl.dropboxusercontent.com/u/1015702/linked_to/islandora_feeds/islandora_feeds_cookbook_xpath_mappings.png)
 
@@ -290,7 +300,11 @@ Then, within the parser's Settings, configure your XPath queries as illustrated 
 
 ![XPath queries](https://dl.dropboxusercontent.com/u/1015702/linked_to/islandora_feeds/islandora_feeds_cookbook_xpath_queries.png)
 
-If you are importing data contained in a single XML file, you can upload it from your local computer at the time of import or place it on the server under your Drupal's public files directory. If you are importing data contained in multiple XML files, you will need to place them in their own directory under Drupal's public files directory. If the file(s) are on your Drupal server, you need to address them using the "public://" URI convention (e.g., "public://xmlimport/" would be equivalent to "sites/default/files/xmlimport").
+If you are importing data contained in a single XML file, you can upload it from within Feeds' user interface at the time of import or place it on the server under your Drupal's public files directory. If you are importing data contained in multiple XML files, you must place the in their own subdirectory under Drupal's public files directory. If the file(s) are on your Drupal server, you need to address them using the "public://" URI convention (e.g., "public://xmlimport/" would be equivalent to "sites/default/files/xmlimport"), as illustrated here:
+
+![Specifying an import source directory](https://dl.dropboxusercontent.com/u/1015702/linked_to/islandora_feeds/islandora_feeds_cookbook_xml_input_directory.png)
+
+You can name your directory whatever you want, but it needs to be below your Drupal's public files directory.
 
 ## Automating periodic importing of content
 
