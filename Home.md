@@ -255,4 +255,6 @@ Under development. But [Feeds XPath Parser](https://www.drupal.org/project/feeds
 
 ## Automating periodic importing of content
 
-Under development.
+Currently it's not possible to use Feeds' "Periodic import" via Drupal's cron to ingest Islandora objects, since Drupal's anonymous user does not (or at least should not) have permission to ingest objects. It is possible to create nodes using this feature, but you will need to ingest the corresponding Islandora objects while logged into Drupal as a user will sufficient permissions.
+
+While drush scripts can be run as a user with sufficient privileges to ingest Islandora objects, drush is not compatible with the use of session variables used by the Islandora Feeds and Islandora Feeds Derivs modules.
