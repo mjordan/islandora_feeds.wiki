@@ -184,6 +184,7 @@ Title, Field 1, Field 2, Field 3, TN
 "Second object's title","... ", "...", "...", "http://localhost/path_to_drupals_public_files/second.png"
 "Third object's title","... ", "...", "...", "public://third.png"
 ```
+The http:// URLs must point to your local server, they won't work if they point to remote files.
 
 ## Performing quality control/content edits on source nodes before creating Islandora objects from them
 
